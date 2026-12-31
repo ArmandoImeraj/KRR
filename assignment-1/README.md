@@ -17,11 +17,11 @@ If clingo is installed as a standalone program, use `clingo` instead of `python 
 
 Translated from the original Greek assignment.
 
-- [Problem 1: Propositional logic in Prolog (20%)](#problem-1-propositional-logic-in-prolog-20)
-- [Problem 2: Search in Prolog (30%)](#problem-2-search-in-prolog-30)
-- [Problem 3: Fault diagnosis in ASP (25%)](#problem-3-fault-diagnosis-in-asp-25)
+- [Problem 1: Propositional logic in Prolog](#problem-1-propositional-logic-in-prolog)
+- [Problem 2: Search in Prolog](#problem-2-search-in-prolog)
+- [Problem 3: Fault diagnosis in ASP](#problem-3-fault-diagnosis-in-asp)
 
-### Problem 1: Propositional logic in Prolog (20%)
+### Problem 1: Propositional logic in Prolog
 
 Formulas of propositional logic are represented as Prolog terms:
 
@@ -74,7 +74,7 @@ A = [q] .
 true.
 ```
 
-### Problem 2: Search in Prolog (30%)
+### Problem 2: Search in Prolog
 
 A robot transports biological samples between the rooms of a research centre. Its world is described by the following facts:
 
@@ -132,7 +132,7 @@ P = [go(store), pick(acid), go(lobby), go(lab_a), pick(enzyme),
 
 Your program may return a different, much longer plan. It only needs to be correct.
 
-### Problem 3: Fault diagnosis in ASP (25%)
+### Problem 3: Fault diagnosis in ASP
 
 A laboratory's samples are stored in freezers. Each freezer is fed by one or more power supplies and monitored by one or more temperature sensors. One morning, some sensors are sounding. The task is an ASP program that finds which components may have failed.
 

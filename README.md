@@ -3,7 +3,7 @@
 ![Prolog](https://img.shields.io/badge/Prolog-SWI--Prolog-E61B23)
 ![ASP](https://img.shields.io/badge/ASP-clingo-2C6FBB)
 
-My assignments for the **Knowledge Representation and Reasoning** course of the Inter-Institutional Master's Programme in Artificial Intelligence.
+My assignments for the **Knowledge Representation and Reasoning** course of the Master's Programme in Artificial Intelligence.
 
 Each assignment lives in its own folder, together with instructions for running it.
 

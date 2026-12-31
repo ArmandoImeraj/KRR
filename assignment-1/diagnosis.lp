@@ -1,42 +1,42 @@
-% Θέμα 3
-% Εκτέλεση (α), όλες οι λύσεις:     clingo diagnosis.lp instance.lp --opt-mode=ignore 0
-% Εκτέλεση (β), βέλτιστες λύσεις:   clingo diagnosis.lp instance.lp --opt-mode=optN 0
+% Problem 3
+% Run (a), all solutions:       clingo diagnosis.lp instance.lp --opt-mode=ignore 0
+% Run (b), optimal solutions:   clingo diagnosis.lp instance.lp --opt-mode=optN 0
 
 
-% Εξαρτήματα
+% Components
 component(C) :- power(C).
 component(C) :- freezer(C).
 component(C) :- sensor(C).
 
-% Κάθε εξάρτημα μπορεί να είναι χαλασμένο ή όχι.
+% Each component may or may not be faulty.
 { ab(C) } :- component(C).
 
-% Ένα εξάρτημα που ελέγχθηκε και λειτουργεί δεν είναι χαλασμένο.
+% A component that was tested and works is not faulty.
 :- -ab(C), ab(C).
 
-% Δ1. Ένα εξάρτημα λειτουργεί, εκτός αν είναι χαλασμένο.
+% D1. A component works unless it is faulty.
 works(C) :- component(C), not ab(C).
 
-% Δ2. Ένα τροφοδοτικό που λειτουργεί δίνει ρεύμα.
+% D2. A working power supply provides power.
 gives(P) :- power(P), works(P).
 
-% Δ3. Κρύος αν λειτουργεί και κάποιο τροφοδοτικό του δίνει ρεύμα. Αλλιώς ζεστός.
+% D3. A freezer is cold if it works and at least one of its supplies provides power. Otherwise it is hot.
 cold(F) :- freezer(F), works(F), feeds(P,F), gives(P).
 hot(F)  :- freezer(F), not cold(F).
 
-% Δ4. Αισθητήρας που λειτουργεί χτυπάει αν και μόνο αν ο καταψύκτης είναι ζεστός.
-% (Για χαλασμένο ή μη αναγνωσμένο αισθητήρα δεν ελέγχουμε τίποτα.)
+% D4. A working sensor sounds if and only if its freezer is hot.
+% (Nothing is checked for a faulty or unread sensor.)
 :- alarm(S),  works(S), monitors(S,F), cold(F).
 :- -alarm(S), works(S), monitors(S,F), hot(F).
 
 #show ab/1.
 
-% Διαγνώσεις με το ελάχιστο συνολικό κόστος
+% Diagnoses with the minimum total cost
 
-% Κόστος κάθε εξαρτήματος: το cost(C,W) αν δίνεται, αλλιώς 1.
+% Cost of each component: cost(C,W) if given, otherwise 1.
 has_cost(C) :- cost(C,_).
 weight(C,W) :- cost(C,W).
 weight(C,1) :- component(C), not has_cost(C).
 
-% Ελαχιστοποίηση του συνολικού κόστους των χαλασμένων εξαρτημάτων.
+% Minimize the total cost of the faulty components.
 #minimize { W,C : ab(C), weight(C,W) }.
